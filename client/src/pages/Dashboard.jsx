@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import Brand from "../components/Brand";
+import { API_URL } from "../services/api";
 
 function Dashboard() {
   const navigate = useNavigate();
@@ -19,7 +20,7 @@ function Dashboard() {
   const fetchRooms = useCallback(async () => {
     try {
       const response = await axios.get(
-        "http://localhost:5000/api/rooms",
+        `${API_URL}/api/rooms`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -53,7 +54,7 @@ function Dashboard() {
 
     try {
       const response = await axios.post(
-        "http://localhost:5000/api/rooms",
+        `${API_URL}/api/rooms`,
         {
           name: roomName,
         },
@@ -84,7 +85,7 @@ const joinRoom = async (e) => {
 
   try {
     await axios.post(
-      "http://localhost:5000/api/rooms/join",
+      `${API_URL}/api/rooms/join`,
       {
         roomCode,
       },

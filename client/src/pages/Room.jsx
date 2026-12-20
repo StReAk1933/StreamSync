@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { io } from "socket.io-client";
 import Brand from "../components/Brand";
+import { API_URL } from "../services/api";
 
 function Room() {
   const { roomCode } = useParams();
@@ -545,7 +546,7 @@ function Room() {
   useEffect(() => {
     roomCodeRef.current = roomCode;
     const roomSocket = io(
-      import.meta.env.VITE_API_URL || "http://localhost:5000",
+      API_URL,
       { auth: { token: localStorage.getItem("token") } }
     );
     socketRef.current = roomSocket;
